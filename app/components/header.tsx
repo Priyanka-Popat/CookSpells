@@ -1,7 +1,17 @@
-import logoDark from "./logo-dark.svg";
-import logoLight from "./logo-light.svg";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, Form } from "react-router-dom";
 
-export function Welcome() {
+export function Header() {
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { name: "Home", href: "#" },
+    { name: "Recipes", href: "#" },
+    { name: "Spells", href: "#" },
+    { name: "Library", href: "#" },
+    { name: "About", href: "#" },
+  ];
   return (
     // <main className="flex items-center justify-center pt-16 pb-4">
     //   <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
@@ -43,9 +53,112 @@ export function Welcome() {
     //     </div>
     //   </div>
     // </main>
-    <div className="">
-      
-    </div>
+    //  <nav className="bg-[#2B0B04] text-[#F8E1A1] shadow-md sticky top-0 z-50">
+    //     <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    //       {/* Logo */}
+    //       <div className="flex items-center space-x-2">
+    //         <span className="text-[#EFA726] text-2xl font-serif tracking-wider">
+    //           Cook<span className="text-[#C94326]">Spells</span>
+    //         </span>
+    //       </div>
+
+    //       {/* Desktop Links */}
+    //       <div className="hidden md:flex space-x-8 font-medium text-sm">
+    //         {links.map((link) => (
+    //           <a
+    //             key={link.name}
+    //             href={link.href}
+    //             className="hover:text-[#EFA726] transition-colors duration-200"
+    //           >
+    //             {link.name}
+    //           </a>
+    //         ))}
+    //       </div>
+
+    //       {/* Mobile Menu Button */}
+    //       <button
+    //         onClick={() => setOpen(!open)}
+    //         className="md:hidden text-[#EFA726] hover:text-[#C94326]"
+    //       >
+    //         {open ? <X size={24} /> : <Menu size={24} />}
+    //       </button>
+    //     </div>
+
+
+    //     {open && (
+    //       <div className="md:hidden bg-[#2B0B04] border-t border-[#C94326]/30">
+    //         <div className="flex flex-col items-center py-4 space-y-4">
+    //           {links.map((link) => (
+    //             <a
+    //               key={link.name}
+    //               href={link.href}
+    //               className="text-[#F8E1A1] hover:text-[#EFA726] transition-colors duration-200"
+    //               onClick={() => setOpen(false)}
+    //             >
+    //               {link.name}
+    //             </a>
+    //           ))}
+    //         </div>
+    //       </div>
+    //     )}
+    //   </nav>
+
+    <nav className="bg-[#2B0B04] px-8 py-2 shadow-md flex items-center justify-between">
+      <div className="flex items-center">
+        <img src="/cookspells-logo.png" alt="CookSpells" className="w-20" />
+        <span className="font-serif font-extrabold text-2xl tracking-wide text-[#F4DAA1] drop-shadow-sm">
+          Cookspells
+        </span>
+        {/* <span className="hidden md:inline px-3 py-1 rounded bg-[#EFA726] text-[#2B0B04] text-sm font-medium italic ml-2 shadow">
+          Cast your favorite recipes.
+        </span> */}
+      </div>
+      <ul className="flex gap-6 items-center">
+        <li>
+          <Link
+            to="/"
+            className="font-serif text-lg text-[#F4DAA1] transition-colors"
+          >
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/recipes"
+            className="font-serif text-lg text-[#F4DAA1] transition-colors"
+          >
+            Recipes
+          </Link>
+        </li>
+        {/* <li>
+          <Link
+            to="/recipes/42"
+            className="font-serif text-lg text-[#F4DAA1] transition-colors"
+            title="Demo loader+param"
+          >
+            Magic Stew
+          </Link>
+        </li> */}
+        {/* <li>
+          <Link
+            to="/errors/oops"
+            className="font-serif text-lg text-[#F4DAA1] border-b border-dotted border-[#C94326] hover:text-[#C94326]"
+            title="Demo Error Boundary"
+          >
+            Error Demo
+          </Link>
+        </li> */}
+      </ul>
+      <Form method="post" action="/add" className="inline">
+        <button
+          className="font-serif text-base font-bold px-4 py-1 text-[#2B0B04] bg-[#EFA726] rounded transition-all shadow"
+          type="submit"
+          title="Demo Action/Mutation"
+        >
+          Add Recipe
+        </button>
+      </Form>
+    </nav>
   );
 }
 
@@ -53,22 +166,7 @@ const resources = [
   {
     href: "https://reactrouter.com/docs",
     text: "React Router Docs",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        className="stroke-gray-600 group-hover:stroke-current dark:stroke-gray-300"
-      >
-        <path
-          d="M9.99981 10.0751V9.99992M17.4688 17.4688C15.889 19.0485 11.2645 16.9853 7.13958 12.8604C3.01467 8.73546 0.951405 4.11091 2.53116 2.53116C4.11091 0.951405 8.73546 3.01467 12.8604 7.13958C16.9853 11.2645 19.0485 15.889 17.4688 17.4688ZM2.53132 17.4688C0.951566 15.8891 3.01483 11.2645 7.13974 7.13963C11.2647 3.01471 15.8892 0.951453 17.469 2.53121C19.0487 4.11096 16.9854 8.73551 12.8605 12.8604C8.73562 16.9853 4.11107 19.0486 2.53132 17.4688Z"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    icon: ""
   },
   {
     href: "https://rmx.as/discord",
